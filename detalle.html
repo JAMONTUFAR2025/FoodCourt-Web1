@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor Rápido | Detalle del producto</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/detalle.css">
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <a href="index.html" class="logo">Sabor<span>Rápido</span></a>
+    <nav class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#productos">Menú</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <a href="index.html#productos" class="volver">&larr; Volver al menú</a>
+
+    <article class="detalle">
+      <img id="detalle-imagen" src="https://devsapihub.com/img-fast-food/cafe_09.jpg" alt="Café Mocha">
+
+      <div class="detalle-info">
+        <span class="etiqueta" id="detalle-categoria">cafe</span>
+        <h1 id="detalle-nombre">Café Mocha</h1>
+        <p class="precio" id="detalle-precio">L 49.90</p>
+        <a href="index.html#productos" class="boton">Ver más productos</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="pie" id="contacto">
+    <p>&copy; 2026 Sabor Rápido. Proyecto universitario.</p>
+  </footer>
+
+  <script src="assets/js/jquery-3.2.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      var id = new URLSearchParams(window.location.search).get("id");
+
+      if (!id) {
+        $("#detalle-nombre").text("Producto no seleccionado");
+        return;
+      }
+
+      $.get("https://devsapihub.com/api-fast-food/" + id, function (data) {
+        console.log(data);
+        var food = Array.isArray(data) ? data[0] : data;
+
+        $("#detalle-imagen").attr({ src: food.image, alt: food.name });
+        $("#detalle-categoria").text(food.category);
+        $("#detalle-nombre").text(food.name);
+        $("#detalle-precio").text("L " + Number(food.price).toFixed(2));
+      }).fail(function () {
+        $("#detalle-nombre").text("No se pudo cargar el producto");
+      });
+    });
+  </script>
+
+</body>
+
+</html>
