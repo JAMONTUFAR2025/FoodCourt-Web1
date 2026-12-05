@@ -34,8 +34,12 @@
     <div class="categorias" id="lista-categorias">
       <button class="categoria activa" data-category="todos">Todos</button>
       <button class="categoria" data-category="cafe">Café</button>
-      <button class="categoria" data-category="hamburguesas">Hamburguesas</button>
+      <button class="categoria" data-category="hamburguesa">Hamburguesas</button>
       <button class="categoria" data-category="pizza">Pizza</button>
+      <button class="categoria" data-category="dona">Donas</button>
+      <button class="categoria" data-category="galletas">Galletas</button>
+      <button class="categoria" data-category="pastel">Pasteles</button>
+      <button class="categoria" data-category="carlotas">Carlotas</button>
     </div>
 
     <!-- PRODUCTOS: aquí se cargan las tarjetas -->
@@ -73,31 +77,41 @@
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script>
+    <script>
     $(document).ready(function () {
       $.get("https://devsapihub.com/api-fast-food", function (data) {
         console.log(data);
 
         $.each(data, function (i, food) {
           var id = i + 1;
-          var imageUrl = food.name === "Carlota de mango"
-            ? "assets/carlota de mango.jpeg"
-            : food.image;
 
           var card = `
-            <article class="tarjeta" data-id="${id}">
-              <img src="${imageUrl}" alt="${food.name}">
+            <article class="tarjeta" data-id="${id}" data-category="${food.category}">
+              <img src="${food.image}" alt="${food.name}">
               <div class="tarjeta-info">
                 <span class="etiqueta">${food.category}</span>
                 <h3>${food.name}</h3>
-                <p class="precio">$ ${food.price}</p>
-                <a href="detalle.html?id=${food.id}" class="boton btn-detalle">Ver detalle</a>
+                <p class="precio">L ${food.price}</p>
+                <button class="boton btn-detalle" data-id="${id}">Ver detalle</button>
               </div>
             </article>
           `;
 
           $(".productos").append(card);
         });
+      });
+
+      
+      $(".categoria").click(function () {        
+        $(".categoria").removeClass("activa");
+        $(this).addClass("activa");
+        var categoriaSeleccionada = $(this).data("category");
+        if (categoriaSeleccionada === "todos") {
+          $(".tarjeta").show();
+        } else {
+          $(".tarjeta").hide();
+          $('.tarjeta[data-category="' + categoriaSeleccionada + '"]').show();
+        }
       });
     });
   </script>
