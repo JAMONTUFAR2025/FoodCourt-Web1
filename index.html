@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabor Rápido | Menú</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/jquery-3.2.1.min.js"></script>
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <a href="#" class="logo">Sabor<span>Rápido</span></a>
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Menú</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="portada" id="inicio">
+    <h1>Comida rica, al instante</h1>
+    <p>Café, hamburguesas, pizza y mucho más.</p>
+    <a href="#productos" class="boton">Ver menú</a>
+  </section>
+
+  <main class="contenedor" id="productos">
+    <h2>Nuestro menú</h2>
+
+    <!-- CATEGORÍAS: aquí se cargan los botones -->
+    <div class="categorias" id="lista-categorias">
+      <button class="categoria activa" data-category="todos">Todos</button>
+      <button class="categoria" data-category="cafe">Café</button>
+      <button class="categoria" data-category="hamburguesas">Hamburguesas</button>
+      <button class="categoria" data-category="pizza">Pizza</button>
+    </div>
+
+    <!-- PRODUCTOS: aquí se cargan las tarjetas -->
+    <div class="productos" id="lista-productos">
+
+      <!-- Tarjeta de ejemplo (modelo) -->
+      <article class="tarjeta" data-id="9">
+        <img src="https://devsapihub.com/img-fast-food/cafe_09.jpg" alt="Café Mocha">
+        <div class="tarjeta-info">
+          <span class="etiqueta">cafe</span>
+          <h3>Café Mocha</h3>
+          <p class="precio">L 49.90</p>
+          <button class="boton btn-detalle" data-id="9">Ver detalle</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- DETALLE (obtener por ID). Quitar "hidden" para mostrarlo -->
+  <div class="modal" id="modal-detalle" hidden>
+    <div class="modal-caja">
+      <button class="cerrar" id="cerrar-modal" aria-label="Cerrar">&times;</button>
+      <img id="detalle-imagen" src="https://devsapihub.com/img-fast-food/cafe_09.jpg" alt="Producto">
+      <div class="tarjeta-info">
+        <span class="etiqueta" id="detalle-categoria">cafe</span>
+        <h3 id="detalle-nombre">Café Mocha</h3>
+        <p class="precio" id="detalle-precio">L 49.90</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie" id="contacto">
+    <p>&copy; 2026 Sabor Rápido. Proyecto universitario.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
