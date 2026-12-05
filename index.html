@@ -42,7 +42,7 @@
     <div class="productos" id="lista-productos">
 
       <!-- Tarjeta de ejemplo (modelo) -->
-      <article class="tarjeta" data-id="9">
+      <!-- <article class="tarjeta" data-id="9">
         <img src="https://devsapihub.com/img-fast-food/cafe_09.jpg" alt="Café Mocha">
         <div class="tarjeta-info">
           <span class="etiqueta">cafe</span>
@@ -50,7 +50,7 @@
           <p class="precio">L 49.90</p>
           <button class="boton btn-detalle" data-id="9">Ver detalle</button>
         </div>
-      </article>
+      </article> -->
 
     </div>
   </main>
@@ -73,7 +73,31 @@
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script>
+    $(document).ready(function () {
+      $.get("https://devsapihub.com/api-fast-food", function (data) {
+        console.log(data);
+
+        $.each(data, function (i, food) {
+          var id = i + 1;
+
+          var card = `
+            <article class="tarjeta" data-id="${id}">
+              <img src="${food.image}" alt="${food.name}">
+              <div class="tarjeta-info">
+                <span class="etiqueta">${food.category}</span>
+                <h3>${food.name}</h3>
+                <p class="precio">L ${food.price}</p>
+                <button class="boton btn-detalle" data-id="${id}">Ver detalle</button>
+              </div>
+            </article>
+          `;
+
+          $(".productos").append(card);
+        });
+      });
+    });
+  </script>
 </body>
 
 </html>
