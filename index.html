@@ -39,7 +39,7 @@
       <button class="categoria" data-category="dona">Donas</button>
       <button class="categoria" data-category="galletas">Galletas</button>
       <button class="categoria" data-category="pastel">Pasteles</button>
-      <button class="categoria" data-category="carlotas">Carlotas</button>
+      <button class="categoria" data-category="Carlotas">Carlotas</button>
     </div>
 
     <!-- PRODUCTOS: aquí se cargan las tarjetas -->
@@ -77,22 +77,25 @@
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script>
+  <script>
     $(document).ready(function () {
       $.get("https://devsapihub.com/api-fast-food", function (data) {
         console.log(data);
 
         $.each(data, function (i, food) {
           var id = i + 1;
+          var imageUrl = food.name === "Carlota de mango"
+            ? "assets/carlota de mango.jpeg"
+            : food.image;
 
           var card = `
             <article class="tarjeta" data-id="${id}" data-category="${food.category}">
-              <img src="${food.image}" alt="${food.name}">
+              <img src="${imageUrl}" alt="${food.name}">
               <div class="tarjeta-info">
                 <span class="etiqueta">${food.category}</span>
                 <h3>${food.name}</h3>
-                <p class="precio">L ${food.price}</p>
-                <button class="boton btn-detalle" data-id="${id}">Ver detalle</button>
+                <p class="precio">$ ${food.price}</p>
+                <a href="detalle.html?id=${food.id}" class="boton btn-detalle">Ver detalle</a>
               </div>
             </article>
           `;
@@ -101,8 +104,8 @@
         });
       });
 
-      
-      $(".categoria").click(function () {        
+
+      $(".categoria").click(function () {
         $(".categoria").removeClass("activa");
         $(this).addClass("activa");
         var categoriaSeleccionada = $(this).data("category");

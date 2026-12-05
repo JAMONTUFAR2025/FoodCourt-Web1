@@ -30,7 +30,7 @@
       <div class="detalle-info">
         <span class="etiqueta" id="detalle-categoria">cafe</span>
         <h1 id="detalle-nombre">Café Mocha</h1>
-        <p class="precio" id="detalle-precio">L 49.90</p>
+        <p class="precio" id="detalle-precio">$ 49.90</p>
         <a href="index.html#productos" class="boton">Ver más productos</a>
       </div>
     </article>
@@ -57,7 +57,7 @@
         $("#detalle-imagen").attr({ src: food.image, alt: food.name });
         $("#detalle-categoria").text(food.category);
         $("#detalle-nombre").text(food.name);
-        $("#detalle-precio").text("L " + Number(food.price).toFixed(2));
+        $("#detalle-precio").text("$ " + Number(food.price).toFixed(2));
       }).fail(function () {
         $("#detalle-nombre").text("No se pudo cargar el producto");
       });
