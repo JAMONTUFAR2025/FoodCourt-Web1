@@ -80,10 +80,13 @@
 
         $.each(data, function (i, food) {
           var id = i + 1;
+          var imageUrl = food.name === "Carlota de mango"
+            ? "assets/carlota de mango.jpeg"
+            : food.image;
 
           var card = `
             <article class="tarjeta" data-id="${id}">
-              <img src="${food.image}" alt="${food.name}">
+              <img src="${imageUrl}" alt="${food.name}">
               <div class="tarjeta-info">
                 <span class="etiqueta">${food.category}</span>
                 <h3>${food.name}</h3>
